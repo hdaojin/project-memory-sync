@@ -1,3 +1,37 @@
+# Maintenance and archiving
+
+English and Chinese describe the same procedure. Follow it once. / 中英文为同一流程，只执行一次。
+
+In routine work, tidy only affected passages, remove duplicate facts and repair confirmed broken references. At phase boundaries review handoffs, decision status, lessons and indexes. For a requested full review, apply the [health check](health-check.md) across the authorized scope. Before bulk migration, renaming or major restructuring, describe the impact and recovery plan and obtain confirmation.
+
+## Rotate handoffs
+
+Usually keep the latest 5–10 significant developments and every item in progress, blocked, awaiting review or pending acceptance. Exceeding either 200 lines or 6,000 characters only triggers review. Never truncate by count or date.
+
+1. Check each item's completion and whether future work still depends on it. Separate unresolved parts of mixed entries first. Keep uncertain entries in the current handoff.
+2. Follow existing archive locations and time conventions. Otherwise use `docs/archive/handoff/YYYY-MM.md` for the month the item closed. Confirm write scope covers both archive and handoff.
+3. Check for duplicates, then append closed items to the archive with original dates, results, evidence and relationships intact. Reread and verify each item for completeness.
+4. Recheck that nobody changed the original handoff passage before condensing archived material to essential summaries and valid references. Reread both ends and confirm open items remain and history is traceable. On any failure keep recoverable originals and report duplicates or incomplete work. Never delete history.
+
+## Status and history
+
+Use existing project terms. Where none exist, the following are optional. Documents need no blanket labeling.
+
+| Status | When to use |
+| --- | --- |
+| Active | Confirmed and currently effective |
+| Proposed | Awaiting a decision, with no force as a rule |
+| Superseded | Explicitly replaced. Identify the successor |
+| Deprecated | Discouraged for continued use. State remaining applicability |
+| Archived | Historical reference only |
+| Needs Review | Evidence missing, stale or conflicting. List points to verify |
+
+When replacing an active ADR, preserve the original decision and rationale. Link the new record to the old and mark the successor in the old record. Keep the existing decision in force while a proposal is pending.
+
+Combine conditions, evidence and exceptions for lessons with a shared root cause. Separate different causes of the same symptom. Label unconfirmed causes as hypotheses. If a single file becomes long and hard to search, consider splitting by topic under `docs/lessons-learned/`. Keep navigation at the original entry point and verify links. Confirm major restructuring first.
+
+---
+
 # 维护与归档
 
 日常只整理本次涉及的段落，去除同一事实的重复表述并修复已核实的失效引用。阶段结束时复核交接、决策状态、经验和索引。用户主动要求全面审查时按 [健康检查](health-check.md) 覆盖整个获准范围。批量迁移、重命名或大规模重组前，先列明影响与恢复办法并取得确认。

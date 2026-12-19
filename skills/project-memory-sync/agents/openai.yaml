@@ -1,4 +1,4 @@
 interface:
-  display_name: "项目记忆同步"
-  short_description: "接续项目工作，按实际变更同步交接、决策、验证记录及已有文档"
-  default_prompt: "使用 $project-memory-sync 恢复当前项目的工作状态，核实下一步，并在任务完成前检查和同步相关文档。"
+  display_name: "Project Memory Sync"
+  short_description: "Resume projects and sync verified Markdown handoffs"
+  default_prompt: "Use $project-memory-sync to resume the current project, verify the next step, and sync relevant records before finishing. Follow the user's language, including Chinese."
