@@ -102,7 +102,7 @@ function Invoke-MemoryHook {
     if ($event.hook_event_name -ceq 'UserPromptSubmit') {
         return @{ hookSpecificOutput = @{
             hookEventName = 'UserPromptSubmit'
-            additionalContext = "主智能体请按相关性使用 `$project-memory-sync，仅相关任务登记并在结束前检查项目文档同步，遵守原授权范围。PMS_TURN=$hash"
+            additionalContext = "The main agent should use the project memory skill when relevant. Only for relevant tasks, register the turn and check project documentation sync before finishing. Stay within the original authorization. / 主智能体请按相关性使用 `$project-memory-sync，仅相关任务登记并在结束前检查项目文档同步，遵守原授权范围。PMS_TURN=$hash"
         } }
     }
     if ($event.hook_event_name -cne 'Stop') { return @{} }
@@ -111,7 +111,7 @@ function Invoke-MemoryHook {
     $path = [IO.Path]::Combine($root, "$hash.state")
     if ((Read-Record $path) -cne 'pending' -or [IO.File]::GetLastWriteTimeUtc($path) -lt $expiry) { return @{} }
     New-Record ([IO.Path]::Combine($root, "$hash.reminded")) 'reminded'
-    return @{ decision = 'block'; reason = '请补做本轮项目文档同步检查，遵守原授权范围。只读或未获授权时仅报告建议，不写入项目。' }
+    return @{ decision = 'block'; reason = 'Complete the project documentation sync check for this turn within the original authorization. For read-only tasks or when writes are unauthorized, report recommendations only and leave the project unchanged. / 请补做本轮项目文档同步检查，遵守原授权范围。只读或未获授权时仅报告建议，不写入项目。' }
 }
 
 $registration = $PSBoundParameters.Count -gt 0 -or $args.Count -gt 0
@@ -125,7 +125,7 @@ try {
 } catch {
     [Console]::WriteLine('{}')
     if ($registration) {
-        [Console]::Error.WriteLine('项目文档同步状态登记失败，请手动完成本轮检查。无需提权或更改目录。')
+        [Console]::Error.WriteLine('Could not record the project documentation sync status. Complete the check manually for this turn. No privilege elevation or directory change is needed. / 项目文档同步状态登记失败，请手动完成本轮检查。无需提权或更改目录。')
         exit 1
     }
 }

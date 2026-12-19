@@ -1,8 +1,8 @@
 # 项目记忆同步
 
-[English](README.md) · [下载 v1.0.1](https://github.com/hdaojin/project-memory-sync/releases/tag/v1.0.1) · [更新记录](CHANGELOG.md)
+[English](README.md) · [下载 v1.0.2](https://github.com/hdaojin/project-memory-sync/releases/tag/v1.0.2) · [更新记录](CHANGELOG.md)
 
-这是一个帮助 Codex 在新会话接续工作的技能。它先读取项目已有的 Markdown 记录，核实本次变更，再在授权范围内更新对应文档。技能说明和参考文档以英文为主，支持中文请求和中文项目记录。PowerShell 诊断信息及可选的全局规则片段仍为简体中文。
+这是一个帮助 Codex 在新会话接续工作的技能。它先读取项目已有的 Markdown 记录，核实本次变更，再在授权范围内更新对应文档。技能说明和参考文档以英文为主，支持中文请求和中文项目记录。PowerShell 诊断和 Hook 提醒先显示英文，随后附简体中文。可选的全局规则片段仍为中文。
 
 例如，本地测试已经通过，现场部署仍待执行。技能会把测试结果和待办事项分别记入交接记录，让下一次会话能判断哪些工作还需验证。
 
@@ -33,14 +33,14 @@ npx skills add hdaojin/project-memory-sync --skill project-memory-sync -a codex
 
 请使用 Windows、PowerShell 7.6 和普通用户权限。**仅在解压后的正式发布包中运行安装脚本。** 仓库里的 [setup](setup) 供审阅。源码目录和 GitHub 自动生成的源码压缩包都缺少安装器要求的发布包布局。
 
-1. 从[发布页](https://github.com/hdaojin/project-memory-sync/releases/tag/v1.0.1)下载 `project-memory-sync-v1.0.1.zip` 和 `project-memory-sync-v1.0.1.zip.sha256`，在下载目录核对校验值并解压到新目录。
+1. 从[发布页](https://github.com/hdaojin/project-memory-sync/releases/tag/v1.0.2)下载 `project-memory-sync-v1.0.2.zip` 和 `project-memory-sync-v1.0.2.zip.sha256`，在下载目录核对校验值并解压到新目录。
 
 ```powershell
-$zip = 'project-memory-sync-v1.0.1.zip'
+$zip = 'project-memory-sync-v1.0.2.zip'
 $expected = ((Get-Content -LiteralPath "$zip.sha256" -Raw) -split '\s+')[0]
 if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne $expected) { throw 'SHA-256 mismatch' }
-Expand-Archive -LiteralPath $zip -DestinationPath .\pms-1.0.1 -ErrorAction Stop
-Set-Location .\pms-1.0.1
+Expand-Archive -LiteralPath $zip -DestinationPath .\pms-1.0.2 -ErrorAction Stop
+Set-Location .\pms-1.0.2
 ```
 
 2. 确认 `INSTALL.md`、`SHA256SUMS.txt`、`project-memory-sync/` 和 `setup/` 在同一级目录。阅读[安装说明](INSTALL.md)、脚本、规则及 Hook 定义。校验值只能核对文件一致性，发布者身份需要另行确认。

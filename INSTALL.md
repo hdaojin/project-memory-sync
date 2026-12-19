@@ -1,21 +1,21 @@
-# Project Memory Sync 1.0.1
+# Project Memory Sync 1.0.2
 
-[简体中文](#项目记忆同步-101)
+[简体中文](#项目记忆同步-102)
 
-**Check the layout first.** In the repository or a GitHub source archive, the skill lives in `skills/project-memory-sync/` and `setup/` is for review. Run the installer only from the extracted [release ZIP](https://github.com/hdaojin/project-memory-sync/releases/tag/v1.0.1), where this guide, `SHA256SUMS.txt`, `project-memory-sync/`, and `setup/` are siblings.
+**Check the layout first.** In the repository or a GitHub source archive, the skill lives in `skills/project-memory-sync/` and `setup/` is for review. Run the installer only from the extracted [release ZIP](https://github.com/hdaojin/project-memory-sync/releases/tag/v1.0.2), where this guide, `SHA256SUMS.txt`, `project-memory-sync/`, and `setup/` are siblings.
 
-Full setup uses Windows and PowerShell 7.6 as a regular user. The scripts need no network, database, or third-party runtime libraries. The portable Markdown skill and references use English primarily and support Chinese. PowerShell diagnostics and the optional global rules fragment remain in Simplified Chinese.
+Full setup uses Windows and PowerShell 7.6 as a regular user. The scripts need no network, database, or third-party runtime libraries. The portable Markdown skill and references use English primarily and support Chinese. PowerShell diagnostics and hook reminders show English first, followed by Simplified Chinese. The optional global rules fragment remains in Chinese.
 
 ## Fresh installation
 
 1. Verify the publisher and compare the ZIP's SHA-256 with the release checksum before extracting it into a new writable local directory. From the download directory, run the following commands. Checksums and the internal manifest establish file consistency only.
 
 ```powershell
-$zip = 'project-memory-sync-v1.0.1.zip'
+$zip = 'project-memory-sync-v1.0.2.zip'
 $expected = ((Get-Content -LiteralPath "$zip.sha256" -Raw) -split '\s+')[0]
 if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne $expected) { throw 'SHA-256 mismatch' }
-Expand-Archive -LiteralPath $zip -DestinationPath .\pms-1.0.1 -ErrorAction Stop
-Set-Location .\pms-1.0.1
+Expand-Archive -LiteralPath $zip -DestinationPath .\pms-1.0.2 -ErrorAction Stop
+Set-Location .\pms-1.0.2
 ```
 
 2. Review `setup/AGENTS.fragment.md`, `setup/hooks.example.json`, `setup/install.ps1`, and both scripts in `project-memory-sync/scripts/`. Confirm that `pwsh.exe` is available. To rehearse, optionally run the following command. It creates a simulated profile under `../qa/trial-*/`.
@@ -64,11 +64,11 @@ After an interrupted installation, inspect the backup and actual files before re
 
 ---
 
-# 项目记忆同步 1.0.1
+# 项目记忆同步 1.0.2
 
-**先核对目录结构。** 仓库及 GitHub 自动生成的源码包中，技能位于 `skills/project-memory-sync/`，`setup/` 供审阅。仅在解压后的[正式发布包](https://github.com/hdaojin/project-memory-sync/releases/tag/v1.0.1)中运行安装器。包内本说明、`SHA256SUMS.txt`、`project-memory-sync/` 和 `setup/` 应位于同一级目录。
+**先核对目录结构。** 仓库及 GitHub 自动生成的源码包中，技能位于 `skills/project-memory-sync/`，`setup/` 供审阅。仅在解压后的[正式发布包](https://github.com/hdaojin/project-memory-sync/releases/tag/v1.0.2)中运行安装器。包内本说明、`SHA256SUMS.txt`、`project-memory-sync/` 和 `setup/` 应位于同一级目录。
 
-完整安装适用于 Windows 和 PowerShell 7.6。Markdown 技能可单独迁移，技能说明和参考文档以英文为主，支持中文。PowerShell 诊断信息及可选的全局规则片段仍为简体中文。脚本无需联网、数据库或第三方运行库。请在普通用户权限下操作。
+完整安装适用于 Windows 和 PowerShell 7.6。Markdown 技能可单独迁移，技能说明和参考文档以英文为主，支持中文。PowerShell 诊断和 Hook 提醒先显示英文，随后附简体中文。可选的全局规则片段仍为中文。脚本无需联网、数据库或第三方运行库。请在普通用户权限下操作。
 
 ## 首次安装
 

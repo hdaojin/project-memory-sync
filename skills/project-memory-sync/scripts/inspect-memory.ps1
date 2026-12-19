@@ -214,13 +214,13 @@ try {
         links=$links
         risks=@($risks)
         limitations=@(
-            '范围仅为指定目录内可见的 Git 标记和按名称筛选的 UTF-8 Markdown 候选文档，不向父目录查找。'
-            '行数按文本行计算，字符数为去除 BOM 后的 UTF-16 代码单元数，SHA-256 使用本地原始字节。交接文档超过 200 行或 6000 字符仅提示结合职责复核。'
-            '仅对常见 Markdown 行内链接和引用定义检查路径存在性，不验证锚点、复杂嵌套语法、远程地址或内容正确性。'
-            'Git 概况为禁用全局配置的本地快照，未跟踪目录按一项统计，忽略子模块变化。外置 Git 目录或未许可的配置跳过。'
+            'The scan covers only visible Git markers and UTF-8 Markdown files selected by name within the specified directory. It does not search parent directories. / 范围仅为指定目录内可见的 Git 标记和按名称筛选的 UTF-8 Markdown 候选文档，不向父目录查找。'
+            'Line counts use text lines. Character counts use UTF-16 code units after BOM removal. SHA-256 hashes use the original local bytes. A handoff document over 200 lines or 6,000 characters only prompts a review in light of its purpose. / 行数按文本行计算，字符数为去除 BOM 后的 UTF-16 代码单元数，SHA-256 使用本地原始字节。交接文档超过 200 行或 6000 字符仅提示结合职责复核。'
+            'The scan checks only whether paths in common Markdown inline links and reference definitions exist. It does not validate anchors, complex nested syntax, remote URLs, or content accuracy. / 仅对常见 Markdown 行内链接和引用定义检查路径存在性，不验证锚点、复杂嵌套语法、远程地址或内容正确性。'
+            'The Git summary is a local snapshot with global configuration disabled. Each untracked directory counts as one item. Submodule changes are ignored. The scan skips repositories with external Git directories or disallowed settings. / Git 概况为禁用全局配置的本地快照，未跟踪目录按一项统计，忽略子模块变化。外置 Git 目录或未许可的配置跳过。'
         )
     } | ConvertTo-Json -Depth 8
 } catch {
-    [ordered]@{error='inspectionFailed';reason='请检查路径是否为本地、可读、非敏感、无重解析点的项目目录。'} | ConvertTo-Json
+    [ordered]@{error='inspectionFailed';reason='Check that the project directory is local, readable, outside sensitive locations, and free of reparse points. / 请检查路径是否为本地、可读、非敏感、无重解析点的项目目录。'} | ConvertTo-Json
     exit 1
 }

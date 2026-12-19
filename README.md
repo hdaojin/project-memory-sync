@@ -1,8 +1,8 @@
 # Project Memory Sync
 
-[简体中文](README.zh-CN.md) · [Release v1.0.1](https://github.com/hdaojin/project-memory-sync/releases/tag/v1.0.1) · [Changelog](CHANGELOG.md)
+[简体中文](README.zh-CN.md) · [Release v1.0.2](https://github.com/hdaojin/project-memory-sync/releases/tag/v1.0.2) · [Changelog](CHANGELOG.md)
 
-A Codex skill for resuming work across sessions. It reads a project's existing Markdown records, checks what has actually changed, and updates the relevant documents within the scope you allow. The skill and reference guides are primarily in English and support Chinese requests and project records. PowerShell diagnostics and the optional global rules fragment remain in Simplified Chinese.
+A Codex skill for resuming work across sessions. It reads a project's existing Markdown records, checks what has actually changed, and updates the relevant documents within the scope you allow. The skill and reference guides are primarily in English and support Chinese requests and project records. PowerShell diagnostics and hook reminders show English first, followed by Simplified Chinese. The optional global rules fragment remains in Chinese.
 
 For example, after a local test passes while deployment is still pending, the handoff should record the test result and leave deployment open. The next session can pick up that distinction without relying on chat history.
 
@@ -33,14 +33,14 @@ For a manual user-level install, copy the entire [skills/project-memory-sync](sk
 
 Use Windows and PowerShell 7.6 as a regular user. **Run setup only from the extracted release package.** The [setup](setup) files here are for review. A checkout and GitHub's automatic source archives lack the required release layout.
 
-1. Download `project-memory-sync-v1.0.1.zip` and `project-memory-sync-v1.0.1.zip.sha256` from the [release](https://github.com/hdaojin/project-memory-sync/releases/tag/v1.0.1). In the download directory, verify the checksum and extract into a new directory.
+1. Download `project-memory-sync-v1.0.2.zip` and `project-memory-sync-v1.0.2.zip.sha256` from the [release](https://github.com/hdaojin/project-memory-sync/releases/tag/v1.0.2). In the download directory, verify the checksum and extract into a new directory.
 
 ```powershell
-$zip = 'project-memory-sync-v1.0.1.zip'
+$zip = 'project-memory-sync-v1.0.2.zip'
 $expected = ((Get-Content -LiteralPath "$zip.sha256" -Raw) -split '\s+')[0]
 if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne $expected) { throw 'SHA-256 mismatch' }
-Expand-Archive -LiteralPath $zip -DestinationPath .\pms-1.0.1 -ErrorAction Stop
-Set-Location .\pms-1.0.1
+Expand-Archive -LiteralPath $zip -DestinationPath .\pms-1.0.2 -ErrorAction Stop
+Set-Location .\pms-1.0.2
 ```
 
 2. Check that `INSTALL.md`, `SHA256SUMS.txt`, `project-memory-sync/`, and `setup/` are siblings. Review the [installation guide](INSTALL.md), scripts, rules, and hook definitions. A checksum checks consistency and cannot establish publisher identity.

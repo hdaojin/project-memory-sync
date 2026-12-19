@@ -2,7 +2,7 @@
 name: project-memory-sync
 description: Resume ongoing projects from existing records, sync Markdown handoffs with verified changes, and preserve decisions, tests, and recovery steps. Use for project memory setup, archiving, and read-only health checks across software, courses, competitions, documentation, and labs. Skip one-off tasks. Supports English and Chinese (项目记忆同步、交接与健康检查).
 metadata:
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Project Memory Sync
